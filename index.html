@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>硬件计算工具集 · V9.0</title>
+<title>硬件计算工具集 · V10.0</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2312a08c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a5f55%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-family%3D%22ui-monospace%2Cmonospace%22%20font-size%3D%2227%22%20font-weight%3D%22700%22%20fill%3D%22%23eafffb%22%20text-anchor%3D%22middle%22%3EHW%3C%2Ftext%3E%3C%2Fsvg%3E">
 <style>
 :root{
@@ -223,6 +223,62 @@ table.tbl th.grp{background:#eef4f5}
 .modal p,.modal li{font-size:12.5px;color:var(--ink-2);line-height:1.7}
 .modal pre{background:#0d1b28;color:#cfe8e2;padding:12px 14px;border-radius:10px;overflow:auto;font-family:var(--mono);font-size:11px;line-height:1.6}
 .modal .x{float:right;cursor:pointer;color:#93a6b3;font-size:20px;line-height:1}
+.modal .box.wide{max-width:800px}
+.gd-lead{font-size:12.5px;color:var(--ink-2);line-height:1.75;margin:8px 0 0}
+.gd-step{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:10px;background:#f5f9fa;margin:7px 0}
+.gd-step .no{flex:0 0 auto;width:19px;height:19px;border-radius:6px;background:#0d1b28;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.gd-step b{color:#0d1b28;font-size:12.5px}
+.gd-step p{margin:3px 0 0;font-size:12px;line-height:1.7}
+.gd-f{font-family:var(--mono);font-size:11.5px;background:#0d1b28;color:#b8e6dd;padding:8px 11px;border-radius:8px;margin:6px 0;overflow-x:auto;white-space:nowrap;line-height:1.5}
+.gd-f span{color:#8fb3c4}
+.gd-tip{font-size:12px;color:var(--ink-2);line-height:1.7;padding-left:14px;position:relative;margin:5px 0}
+.gd-tip:before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:#48b9a9}
+.gd-tip b{color:#0d1b28}
+.gd-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 2px;border:1px solid #e3ecef;border-radius:10px}
+.gd-tbl{width:100%;min-width:640px;border-collapse:collapse;font-size:11.5px}
+.gd-tbl th{background:#eef5f7;color:#2b4657;text-align:left;padding:7px 9px;font-size:11px;letter-spacing:.2px;border-bottom:1px solid #dbe6ea;white-space:nowrap}
+.gd-tbl td{padding:7px 9px;border-bottom:1px solid #eef3f5;color:var(--ink-2);line-height:1.6;vertical-align:top}
+.gd-tbl tr:last-child td{border-bottom:0}
+.gd-tbl .dv{color:#0d1b28;font-weight:700;white-space:nowrap}
+.gd-tbl .k{color:#0d1b28;font-weight:600;white-space:nowrap;font-family:var(--mono);font-size:11px}
+.gd-tbl tr.key td{background:#fdf7ef}
+.gd-flag{display:inline-block;padding:1px 5px;border-radius:4px;background:#c0504d;color:#fff;font-size:9.5px;font-weight:700;margin-left:5px;vertical-align:1px;letter-spacing:.4px}
+.gd-flag.lv2{background:#cf8b2c}
+.gd-legend{font-size:11.5px;color:var(--ink-2);line-height:1.9;margin:2px 0 0}
+.gd-legend .gd-flag{margin:0 4px 0 0;vertical-align:0}
+.gd-now{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gd-now span{font-family:var(--mono);font-size:11px;background:#f2f7f8;border:1px solid #e2ecef;color:#28495c;border-radius:6px;padding:4px 8px}
+.gd-now b{color:#0f7a6c}
+.gd-faq{margin:10px 0 2px}
+.gd-faq details{border:1px solid #e3ecef;border-radius:10px;background:#fbfdfe;margin-bottom:7px}
+.gd-faq details[open]{border-color:#c6e2dd;background:#fff;box-shadow:0 1px 3px rgba(13,27,40,.04)}
+.gd-faq summary{list-style:none;cursor:pointer;display:flex;gap:8px;align-items:flex-start;padding:10px 12px;font-size:12.5px;font-weight:600;color:#1b3242;line-height:1.6}
+.gd-faq summary::-webkit-details-marker{display:none}
+.gd-faq summary::after{content:'+';margin-left:auto;padding-left:8px;color:#48b9a9;font-weight:700;font-size:14px;line-height:1.25}
+.gd-faq details[open] summary::after{content:'−'}
+.gd-faq summary:hover{color:#0f7a6c}
+.gd-faq .q{flex:0 0 auto;color:#0f7a6c;font-family:var(--mono);font-size:11.5px;font-weight:700;padding-top:2px}
+.gd-faq .a{padding:0 14px 12px 31px;font-size:12px;line-height:1.85;color:var(--ink-2)}
+.gd-faq .a b{color:#0d1b28}
+.gd-faq .a ul{margin:2px 0 0;padding-left:16px}
+.gd-faq .a li{margin:3px 0}
+.gd-faq .a p{margin:0 0 4px}
+@media (max-width:700px){
+  .modal .box.wide{padding:20px 18px 24px;max-height:88vh}
+  .gd-f{white-space:normal;overflow-x:visible;font-size:11px;line-height:1.7}
+  .gd-scroll{overflow:visible;border:0;border-radius:0}
+  .gd-tbl{min-width:0;display:block}
+  .gd-tbl thead{display:none}
+  .gd-tbl tbody{display:block}
+  .gd-tbl tr{display:block;border-bottom:1px solid #eef3f5;padding:8px 2px}
+  .gd-tbl tr:last-child{border-bottom:0}
+  .gd-tbl td{display:block;border:0;padding:1px 8px;font-size:11.5px}
+  .gd-tbl td.dv{color:#0f7a6c;font-size:10.5px;letter-spacing:.6px;font-weight:700;margin-bottom:2px}
+  .gd-tbl td.k{font-size:12px;padding-bottom:3px}
+  .gd-tbl tr.key{background:#fdf7ef}
+  .gd-tbl tr.key td{background:transparent}
+  .gd-step{padding:8px 9px}
+}
 @media (max-width:1040px){
   .app{grid-template-columns:1fr}
   .menu-btn{display:inline-flex}
@@ -234,6 +290,9 @@ table.tbl th.grp{background:#eef4f5}
   .nav-backdrop{display:block;position:fixed;inset:0;z-index:50;background:rgba(9,20,29,.46);
     opacity:0;pointer-events:none;transition:opacity .24s ease}
   body.nav-open .nav-backdrop{opacity:1;pointer-events:auto}
+.card-h{flex-wrap:wrap;gap:6px 12px}
+  .card-h .t{flex-wrap:wrap}
+  .card-h .d{flex:1 0 100%;text-align:left}
   .grid2{grid-template-columns:1fr}
   .grid4{grid-template-columns:1fr}
   .two-col{grid-template-columns:1fr}
@@ -429,7 +488,7 @@ table.tbl th.grp{background:#eef4f5}
       <div class="logo">HW</div>
       <div>
         <div class="brand-t">硬件计算工具集</div>
-        <div class="brand-s">V9.0 · 交互版</div>
+        <div class="brand-s">V10.0 · 交互版</div>
       </div>
     </div>
     <div class="search-wrap"><input class="search" id="search" placeholder="搜索工具：Buck / 复位 / 爬电 …" autocomplete="off"></div>
@@ -446,6 +505,8 @@ table.tbl th.grp{background:#eef4f5}
       </button>
       <div class="tt"><h1 id="tTitle">—</h1><p id="tSub"></p></div>
       <div class="acts">
+        <button class="btn" id="btnGuide" title="查看该电路的原理说明" style="display:none">原理说明</button>
+        <button class="btn" id="btnFaq" title="查看该电路的常见问题" style="display:none">问答 FAQ</button>
         <button class="btn" id="btnReset" title="恢复当前工具默认值">恢复默认</button>
         <button class="btn" id="btnExport" title="导出全部工具参数为 JSON">导出参数</button>
         <button class="btn" id="btnImport" title="从 JSON 文件还原全部工具参数">导入参数</button>
@@ -643,7 +704,8 @@ function drawWaves(cv, spec) {
     const top = T + i * ph;
     const y0 = p.ymin !== undefined ? p.ymin : Math.min(...p.series.flatMap(s => s.pts.map(pt => pt[1])));
     const y1 = p.ymax !== undefined ? p.ymax : Math.max(...p.series.flatMap(s => s.pts.map(pt => pt[1])));
-    const pad = (y1 - y0) * (p.pad !== undefined ? p.pad : 0.14) || Math.abs(y1) * 0.1 || 1;
+    const padRaw = (y1 - y0) * (p.pad !== undefined ? p.pad : 0.14);
+    const pad = p.pad === 0 ? 0 : (padRaw || Math.abs(y1) * 0.1 || 1);
     const lo = y0 - pad, hi = y1 + pad;
     const Y = y => top + 16 + (hi - y) / (hi - lo) * (ph - 32);
 
@@ -710,9 +772,26 @@ function drawWaves(cv, spec) {
         placed.push({ x: lx, w, tier });
         ctx.fillStyle = vl.color || '#f2b56b'; ctx.font = '500 9.5px ui-monospace,monospace';
         ctx.textAlign = 'left';
-        ctx.fillText(vl.label, lx, top + 20 + tier * 12);
+        ctx.fillText(vl.label, lx, top + 20 + (vl.labDy || 0) + tier * 12);
       });
     }
+    /* 数据点标注：谱线数值与零点位置 */
+    (p.marks || []).forEach(m => {
+      const px = X(m.x), py = Y(m.y);
+      if (m.dot) {
+        ctx.beginPath(); ctx.arc(px, py, m.dot, 0, Math.PI * 2);
+        ctx.fillStyle = '#0a1521'; ctx.fill();
+        ctx.strokeStyle = m.color || '#8aa3b7'; ctx.lineWidth = 1.2; ctx.stroke();
+      }
+      if (m.t) {
+        ctx.fillStyle = m.color || '#8aa3b7'; ctx.font = '500 9px ui-monospace,monospace';
+        const tw = ctx.measureText(m.t).width;
+        let tx = px + (m.dx || 0) - tw / 2;
+        tx = Math.max(L + 1, Math.min(tx, W - Rm - tw - 1));
+        ctx.textAlign = 'left';
+        ctx.fillText(m.t, tx, py + (m.dy || 0));
+      }
+    });
     /* 拐点数值标注 */
     if (!p.noKeys) drawKeyLabels(ctx,waveKeyPoints(p.series,x1-x0,lo,hi),X,Y,L,Rm,W,top+16,top+16+ph-32,panelUnit(p));
     /* 面板标题 + 刻度 */
@@ -737,8 +816,9 @@ function drawWaves(cv, spec) {
     }
   } else {
     const span=x1-x0;
-    /* 选漂亮主刻度步长（目标约 12 个主刻度），次刻度为主步长的一半 */
-    const raw=span/12,mag=Math.pow(10,Math.floor(Math.log10(raw))),nz=raw/mag;
+    /* 选漂亮主刻度步长：按画布宽度定目标个数，窄图不至于挤成一团 */
+    const target=Math.max(4,Math.min(12,Math.round((W-L-Rm)/48)));
+    const raw=span/target,mag=Math.pow(10,Math.floor(Math.log10(raw))),nz=raw/mag;
     const step=nz<1.5?mag:nz<3?2*mag:nz<7?5*mag:10*mag;
     const minor=step/2;
     ctx.strokeStyle='#1d2c3d';ctx.lineWidth=1;
@@ -785,6 +865,10 @@ function renderTool(id) {
   CUR = t; CURV = valuesOf(t);
   document.getElementById('tTitle').innerHTML = esc(t.name) + ` <span class="chip">${esc(t.group)}</span>`;
   document.getElementById('tSub').textContent = t.sub || '';
+  const gb = document.getElementById('btnGuide');
+  if (gb) gb.style.display = t.guide ? '' : 'none';
+  const fb = document.getElementById('btnFaq');
+  if (fb) fb.style.display = t.faq ? '' : 'none';
   renderNav(document.getElementById('search').value);
 
   const view = document.getElementById('view');
@@ -1079,7 +1163,13 @@ document.getElementById('nav').addEventListener('click', e => {
   const it = e.target.closest('.nav-item');
   if (it) { location.hash = it.dataset.id; closeNav(); }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeNav();
+    const m = document.getElementById('modal');
+    if (m && m.classList.contains('on')) m.classList.remove('on');
+  }
+});
 document.getElementById('search').addEventListener('input', e => renderNav(e.target.value));
 window.addEventListener('hashchange', () => {
   const id = location.hash.replace('#', '');
@@ -1140,12 +1230,32 @@ document.getElementById('fileImport').addEventListener('change', e => {
   reader.readAsText(file);
   e.target.value='';
 });
+document.getElementById('btnGuide').addEventListener('click', () => {
+  if (!CUR || !CUR.guide) return;
+  const v = valuesOf(CUR);
+  const box = document.getElementById('modalBox');
+  box.className = 'box wide';
+  box.innerHTML = CUR.guide(v, CUR.calc(v) || {});
+  document.getElementById('modal').classList.add('on');
+  box.scrollTop = 0;
+});
+document.getElementById('btnFaq').addEventListener('click', () => {
+  if (!CUR || !CUR.faq) return;
+  const v = valuesOf(CUR);
+  const box = document.getElementById('modalBox');
+  box.className = 'box wide';
+  box.innerHTML = CUR.faq(v, CUR.calc(v) || {});
+  document.getElementById('modal').classList.add('on');
+  box.scrollTop = 0;
+});
 document.getElementById('btnHelp').addEventListener('click', () => {
+  document.getElementById('modalBox').className = 'box';
   document.getElementById('modalBox').innerHTML = `
     <div class="x" onclick="document.getElementById('modal').classList.remove('on')">×</div>
     <h3>使用说明</h3>
     <h4>来源与版权</h4>
     <p>本工具集由小陈电子的《硬件相关计算工具 V9.0》电子表格转换而来。原表中的全部计算公式、判定边界、经验取值与默认参数均按原文件逐项迁移，未改动计算口径。</p>
+    <p>V10.0 在原表基础上新增「EMC 谐波分量」工具：按 EMC 页的傅里叶展开式，由方波幅值 A、频率 f、占空比 D、边沿时间 tr 逐项算出 1~15 次谐波分量与谐波频率，并给出包络零点与衰减斜率。</p>
     <p>原始资料的著作权及相关权益归原作者（小陈电子）所有。本网页仅为便于离线使用而做的界面转换，不改变原始资料的版权归属。请尊重原作者的劳动，保留本来源说明，不得将本工具用于商业转售，或去除来源、版权信息后再行分发。</p>
     <h4>使用方法</h4>
     <ul>
@@ -1988,6 +2098,265 @@ function dcdcTable(v,r){
   return {title:'选型校核与标准值',note:t.note,head:t.head,rows:t.rows,hit:(row)=>t.hit(row)};
 }
 
+/* ===== 三个 DCDC 拓扑共用的「原理说明」：参数表同一份，只有工况叙述不同 ===== */
+const GD_TABLE = `<table class="gd-tbl">
+      <thead><tr><th style="width:11%">器件</th><th style="width:24%">参数</th><th>含义与选型要点</th></tr></thead>
+      <tbody>
+        <tr><td class="dv" rowspan="5">电感</td><td class="k">L 感量</td><td>决定 ΔiL 的大小，按 E6 / E12 / E24 标准系列就近取值（精度 J±5%、K±10%、M±20%、N±30%）。L 越大纹波越小，但体积与 DCR 上升。</td></tr>
+        <tr class="key"><td class="k">Isat 饱和电流<span class="gd-flag">★</span></td><td>初始感量下降 30 % 时所对应的直流电流，必须大于 ILavg + ΔiL/2。一旦饱和 → 感量塌陷 → 纹波更大 → 峰值更高 → 更饱和，恶性循环直至烧管。选型要按最高环境温度、最大输出电流下的感量衰减曲线取。</td></tr>
+        <tr class="key"><td class="k">Irms 温升电流<span class="gd-flag lv2">◆</span></td><td>电感自身温升 40 ℃ 时的允许电流。按实际有效值电流核并留 20–30 % 裕量；它管发热，Isat 管饱和，两者不能互相替代。</td></tr>
+        <tr class="key"><td class="k">DCR 直流电阻<span class="gd-flag lv2">◆</span></td><td>铜损 = Irms²·DCR，是低占空比、大电流场合的头号损耗来源，直接压效率与温升；高频还要看交流电阻（趋肤与邻近效应），DCR 与体积、感量互相牵制。</td></tr>
+        <tr><td class="k">SRF 自谐频率</td><td>分布电容与电感谐振的频率，需 ≥ 10 × fSW；超过 SRF 后电感呈容性，滤波作用失效。</td></tr>
+
+        <tr class="key"><td class="dv" rowspan="5">二极管</td><td class="k">VRRM 反向耐压<span class="gd-flag">★</span></td><td>关断时承受的应力：Buck ≈ Vin、Boost ≈ Vout、Buck-Boost ≈ Vin + |Vout|，按 1.2–1.5 倍取（含过冲与振铃）。压得刚好，第一个浪涌就击穿。</td></tr>
+        <tr class="key"><td class="k">IF / IFSM 额定与浪涌电流<span class="gd-flag">★</span></td><td>IF 按平均电流 Iout 选（这是挑档位的主参数），IFSM 要能扛住上电冲击与输出短路的瞬态；两个都超就是结温失控或直接烧断。</td></tr>
+        <tr class="key"><td class="k">VF 正向压降<span class="gd-flag lv2">◆</span></td><td>导通损耗 ≈ VF × 二极管平均电流（Buck ≈ Iout·(1−D)，Boost / Buck-Boost ≈ Iout），是异步拓扑的主要损耗项之一。肖特基更低；电流越大 VF 越大，温度升高 VF 变小（低温启动反而更差）。</td></tr>
+        <tr class="key"><td class="k">trr 反向恢复时间<span class="gd-flag lv2">◆</span></td><td>关断瞬间结电容放电形成反向电流，带来损耗与开关节点振铃噪声；高频必须选肖特基或快恢复管。125 ℃ 时的 trr 约为 25 ℃ 的 2 倍，要按热态核。</td></tr>
+        <tr><td class="k">Cj / fM</td><td>PN 结寄生电容与最高工作频率。Cj 越小，高频下单向导电性越好，trr 也越短。</td></tr>
+
+        <tr class="key"><td class="dv" rowspan="8">MOSFET</td><td class="k">VDSS 漏源耐压<span class="gd-flag">★</span></td><td>关断时承受的应力：Buck ≈ Vin、Boost ≈ Vout + VF、Buck-Boost ≈ Vin + |Vout| + VF，再叠开关尖峰，至少留 20 % 以上裕量；超过即雪崩击穿。尖峰由 Coss、寄生电感与布局决定，实际值常比理论高。</td></tr>
+        <tr class="key"><td class="k">ID 最大漏极电流<span class="gd-flag">★</span></td><td>允许连续通过的直流电流，由导通阻抗、封装与内部连线共同制约。必须覆盖 ILavg + ΔiL/2，并留 20–30 % 裕量；ID 是封装与热设计的入口参数，ID 选小了，RDS(on) 再低也没意义。</td></tr>
+        <tr class="key"><td class="k">IDP 脉冲电流<span class="gd-flag">★</span></td><td>允许的脉冲漏极电流，受脉宽与占空比制约，不能只看 ID。启动冲击、输出短路、负载跳变时的尖峰都要压在 IDP 内。</td></tr>
+        <tr class="key"><td class="k">PD 功耗 / 热阻 θJA<span class="gd-flag">★</span></td><td>PD 是封装允许的最大功耗，分 TC=25 ℃ 接无限大散热板、TA=25 ℃ 不接散热板两种测法，数值可以差好几倍，照抄前者必翻车。判定要落到结温：<b>Tj = Ta + (Pcond + Psw)·θJA</b>，并留 ≥ 20 ℃ 余量；Tj 是结温上限，Tstg 是保存温度。</td></tr>
+        <tr class="key"><td class="k">RDS(on) 导通电阻<span class="gd-flag lv2">◆</span></td><td>导通损耗 = Irms²·RDS(on)。它随结温明显上升（125 ℃ 常为 25 ℃ 的 1.5 倍左右），必须按热态值算，否则热设计会算成「刚刚好」。</td></tr>
+        <tr><td class="k">Qg / QGD 栅极电荷</td><td>决定驱动损耗 Pgate = Qg·VGS·fSW 与开关速度；驱动电流不足会拖慢边沿，开关损耗反而变大。</td></tr>
+        <tr><td class="k">Coss 输出电容</td><td>关断时与电感谐振，产生开关节点振铃与电压尖峰，是耐压裕量的隐形杀手；同步整流时还存在 Coss 回充损耗。</td></tr>
+        <tr><td class="k">VGS(th) 阈值电压</td><td>须远低于驱动电压才能完全导通；处在米勒平台或半导通区，等于工作在线性区烧管。还要看 VGSS 上限，防止驱动过冲。</td></tr>
+
+        <tr class="key"><td class="dv" rowspan="10">电容<br><span style="font-weight:400;font-size:10px;color:#93a6b3">MLCC 为主</span></td><td class="k">CIN 输入电容<span class="gd-flag lv2">◆</span></td><td>Buck 的输入电流是脉冲的（有效值 ≈ Iout·√(D(1−D))，不是直流 Iout）；Boost / Buck-Boost 电感在输入侧，输入电流连续，CIN 只滤开关高频。容量按允许的输入纹波反算，且必须核额定纹波电流，用 MLCC 并联并紧贴开关管—二极管回路放置，否则等于没放。</td></tr>
+        <tr class="key"><td class="k">Cout 容量<span class="gd-flag lv2">◆</span></td><td>决定电容充放电造成的这部分纹波：Buck 为 ΔiL/(8·fSW·C)，Boost / Buck-Boost 为 Iout·D/(fSW·C)。这里的 C 必须填「实际偏压、实际温度下的有效容值」，不是标称值。</td></tr>
+        <tr><td class="k">标称容量 / 容差</td><td>按 E6 / E12 / E24 系列选，常用 E12；容差 K±10 %、M±20 %（C0G 可到 F±1 %、J±5 %）。批量设计按 −20 % 校核纹波。</td></tr>
+        <tr class="key"><td class="k">额定电压 Ur<span class="gd-flag">★</span></td><td>连续可加的最高电压，超过即击穿、不可修复。推荐工作在 70 % Ur 以下；直流+交流、脉冲的峰值之和以及浪涌／静电尖峰都必须压在 Ur 内；高频脉冲下即使未超压，可靠性也会下降。常用档位 6.3 / 10 / 16 / 25 / 50 V。</td></tr>
+        <tr class="key"><td class="k">DC-Bias 直流偏压<span class="gd-flag lv2">◆</span></td><td>二类介质（X5R / X7R 等）固有特性：直流电压越高，有效容值掉得越狠，高容值小尺寸档掉得最严重。必须按实际工作电压查厂商的容值-偏压曲线，衰减 50 % 以上很常见。对策：降低电压占比、选更高 Ur、更大封装或多颗并联。</td></tr>
+        <tr class="key"><td class="k">ESR / 额定纹波电流<span class="gd-flag lv2">◆</span></td><td>ESR 贡献随开关电流跳变的那一级台阶电压（Buck ≈ ΔiL·ESR，Boost / Buck-Boost ≈ Ipk·ESR），并随纹波电流有效值发热。陶瓷 ESR 很低但自热敏感，电解／钽电容要重点看纹波电流额定值与寿命（寿命随温度每升 10 ℃ 减半）。</td></tr>
+        <tr><td class="k">介质代号 X7R / X5R</td><td>三码制：第一位低温、中间数字高温、末位容值变化。X7R = −55 ~ +125 ℃、±15 %；X5R = −55 ~ +85 ℃、±15 %。C0G（I 类）几乎不随电压温度变化，但容值做不大。</td></tr>
+        <tr class="key"><td class="k">老化<span class="gd-flag lv2">◆</span></td><td>二类介质容值随放置时间按对数趋势下降（老化率 ΔC），出厂即开始计时。保存 5–40 ℃、≤70 %RH、自生产日起一年；拆编后三个月内用完。焊接高温会让老化「复位」，容值先回涨再衰减。</td></tr>
+        <tr class="key"><td class="k">额定温度 T-max<span class="gd-flag">★</span></td><td>须满足 T-max ≥ 实际使用温度 + 20 ℃（留环境与季节波动）。超温会使绝缘电阻骤降、漏电流剧增，最终短路；靠近功率器件时要按板上实际温度而非室温核。</td></tr>
+        <tr><td class="k">绝缘电阻 / 啸叫</td><td>绝缘电阻 = 直流电压 / 漏电流，典型 100 MΩ ~ 10000 MΩ。啸叫来自二类介质的电致伸缩与 PCB 共振（音频段纹波或负载跳变时最明显），可改 C0G 或钽电容、或避开共振频率。</td></tr>
+      </tbody>
+    </table>`;
+
+const GD_TIPS = [
+  {b:'电容按标称值算纹波', p:'MLCC 加偏压后有效容值常只剩标称的一半，再叠加 −20 % 容差与老化，实际纹波可能是计算值的两倍以上。Cout 要按「偏压后有效容值 × 0.8」再算一遍。'},
+  {b:'饱和电流只看平均值', p:'Isat 要按峰值电流（ILavg + ΔiL/2）核对，且必须是高温、大电流下的感量衰减 30 % 点。'},
+  {b:'把耐压取到极限', p:'二极管与 MOS 的耐压都要按最恶劣应力加尖峰来算，实测振铃往往比理论高出一截。'},
+  {b:'只算损耗、不算结温', p:'损耗算出 0.3 W 并不代表没事，要落成 Tj = Ta + P·θJA。θJA 依赖铜皮面积与层数，数据手册给的常是小板实测值；PD 的 TC=25 ℃ 与 TA=25 ℃ 两种测法不能混用。'},
+  {b:'功率回路绕太远', p:'输入电容—电感—开关管—GND 的环路面积要尽量小，否则寄生电感把尖峰顶上去，纹波与 EMI 同时恶化。'}
+];
+
+const DCDC_GUIDE = {
+  buck: {
+    title: 'Buck 降压电路 · 原理说明',
+    lead: '用开关管把 Vin 斩成方波，再由 L、C 把方波滤平：输出平均值 Vout = D × Vin，D 是每个周期里 Q1 导通所占的比例（占空比）。降压靠的是「斩波 + 滤波」，不是电阻分压，所以效率可以做得很高。',
+    stages: [
+      ['Q1 导通（D·T 期间）', 'Vin 加在电感两端（左正右负），电感储能、电流线性上升；续流二极管 D1 反偏，承受反压约 Vin、电流为零；Q1 的 VDS ≈ 0。此时 iL ＜ Iout，差的电流由 Cout 放电补上；iL 超过 Iout 后，多出来的电流给 Cout 充电。'],
+      ['Q1 关断（(1−D)·T 期间）', '电感电流不能突变，产生左负右正的感应电动势，D1 正偏续流，iL 线性下降，负载上的电流方向不变。Q1 承受 Vin + VF。iL 仍大于 Iout 时 Cout 充电，iL 掉到 Iout 以下后改由 Cout 放电。']
+    ],
+    crux: 'iL 与 Iout 的两个交点，就是电容由充转放、由放转充的拐点，也正是输出纹波的波峰与波谷位置。',
+    f: [
+      '占空比　　 D = Vout / Vin <span>（由电感伏秒平衡推得，忽略损耗）</span>',
+      '纹波电流　 ΔiL = Vout·(1 − D) / (fSW · L)　<span>峰值电流 = ILavg + ΔiL/2</span>',
+      '纹波电压　 ΔVout = ΔiL / (8 · fSW · Cout) + ΔiL · ESR',
+      '动态纹波　 ΔV = n · ΔIout / (fSW · Cout) <span>（负载跳变后 IC 用 n 个时钟周期调整）</span>'
+    ],
+    fnote: '前一式是电容充放电造成的三角波，ESR 项是电流在其上产生的瞬时压降；两项叠加才是实际纹波，所以光堆电容而不降 ESR，纹波压不下去。',
+    extra: '',
+    pulse: {b:'输入电容只看容值', p:'CIN 承担的是 Iout·√(D(1−D)) 的脉冲有效值电流，不是直流；额定纹波电流不够就会发热、容值衰减直至开裂，而且必须贴着功率回路放，否则等于没放。'}
+  },
+  boost: {
+    title: 'Boost 升压电路 · 原理说明',
+    lead: '电感先在 Vin 上储能，再串到 Vin 与负载之间放电，输出等于 Vin 加上电感电压，所以能升压。它与 Buck 正好相反：电感在输入侧，输入电流是连续的；二极管只在关断段向输出供电，输出电流是脉冲的。瓶颈因此从输入电容转移到了输出电容。',
+    stages: [
+      ['Q1 导通（D·T 期间）', '电感直接接在 Vin 两端，电流线性上升储能；D1 阴极接 Vout、阳极在开关节点，此时被反偏截止，承受的反压约 Vout；Q1 的 VDS ≈ 0。这一段时间输入与输出被 D1 隔开，负载电流全部由 Cout 放电提供，输出纹波的下降沿就发生在这里。'],
+      ['Q1 关断（(1−D)·T 期间）', '电感电流不能突变，感应电动势上负下正，与 Vin 串联后经 D1 给负载与 Cout 充电，iL 线性下降；开关节点被抬到 Vout + VF，Q1 的 VDS 因此承受约 Vout + VF（耐压按 Vout 取，不是按 Vin）。输出 Vout = Vin + VL，这就是升压的来源。']
+    ],
+    crux: 'Cout 的放电全部集中在导通段、充电全部集中在关断段，所以纹波下降沿对应 Q1 导通、上升沿对应 Q1 关断，峰谷正好落在两次开关切换时刻。它的纹波结构与 Buck 完全不同：Buck 由 ΔiL 决定，Boost 由 Iout·D 决定，电容取值不能照搬。',
+    f: [
+      '占空比　　 D = 1 − Vin / Vout <span>（Vin·D·T = (Vout − Vin)(1 − D)·T，电感伏秒平衡）</span>',
+      '纹波电流　 ΔiL = Vin · D / (fSW · L) <span>分子是 Vin，不是 Vout</span>',
+      '纹波电压　 ΔVout = Iout · D / (fSW · Cout) + Ipk · ESR',
+      '动态纹波　 ΔV = n · ΔIout / (fSW · Cout) <span>（负载跳变后 IC 用 n 个时钟周期调整）</span>'
+    ],
+    fnote: '导通段电容独立供负载，纹波由 Iout·D/(fSW·C) 决定，不是 Buck 那一套 ΔiL/(8fC)；ESR 项由开关瞬间电容电流的突变量（约等于峰值电流 Ipk）决定。L 取小会推高 ΔiL 与峰值、也更容易进 DCM，所以 Boost 的电感不能为了省体积一味取小。',
+    extra: '<b>右半平面零点（RHPZ）</b>：Boost 的传递函数天生带一个右半平面零点。占空比一加大，输出会先朝反方向掉一段、再被拉回来，环路带宽必须压到 RHPZ 频率的 1/3 以下。这是 Boost 动态响应普遍偏差、补偿比 Buck 难做的根本原因，也是「n 个周期调不回来」的物理来源。',
+    pulse: {b:'输出电容才是主角', p:'Boost 的输出电流是脉冲的（二极管只在关断段导通），Cout 承担约 Iout·√(D/(1−D)) 的有效值纹波电流；只看容量不看额定纹波电流，就会发热、容值衰减直至失效。输入端电流连续，CIN 反而简单，只需滤开关高频。'}
+  },
+  buckboost: {
+    title: 'Buck-Boost 升降压电路 · 原理说明',
+    lead: '一个开关管加一个电感，就能同时升降压，代价是输出反极性：Vout 为负。D ＜ 0.5 时降压、D ＞ 0.5 时升压，幅值 |Vout| = D/(1 − D) × Vin。它同样属于「电感先储能、再向输出释放」，所以工作节奏与 Boost 一致。',
+    stages: [
+      ['Q1 导通（D·T 期间）', '电感接在 Vin 上充电，iL 线性上升；D1 阳极接负压输出、阴极在开关节点，被反偏截止，承受的反压约 |Vout|（文档记作 Vout − Vin，负压时取绝对值）；Q1 的 VDS ≈ 0。输入与输出被 D1 隔开，负载由 Cout 放电供电。'],
+      ['Q1 关断（(1−D)·T 期间）', '电感感应电动势上负下正，D1 正偏，电感能量送往输出端，一边给 Cout 充电一边供负载，iL 线性下降。开关节点被抬到 Vin + |Vout| + VF，即 VDS 承受 Vin − Vout + VF。因为 D1 是把电流往负压端抽，输出才成了负压。']
+    ],
+    crux: '与 Boost 一样，电容只在关断段充电、在导通段放电，纹波的峰谷落在开关切换时刻；区别只是输出为负压，示波器测纹波时要注意参考地与探头接法，别把负压当成过冲。',
+    f: [
+      '占空比　　 Vout = − D/(1 − D) · Vin，即 D = |Vout| / (Vin + |Vout|) <span>（可大于或小于 0.5）</span>',
+      '纹波电流　 ΔiL = Vin · D / (fSW · L)',
+      '纹波电压　 ΔVout = Iout · D / (fSW · Cout) + Ipk · ESR',
+      '动态纹波　 ΔV = n · ΔIout / (fSW · Cout) <span>（负载跳变后 IC 用 n 个时钟周期调整）</span>'
+    ],
+    fnote: '注意 VDS 承受的是 Vin + |Vout|，不是像 Buck 那样只有 Vin：输入电压越高，管子与二极管的耐压同时吃紧，这也是高压大电流场合更愿意用四开关 Buck-Boost 而不是这种单管反极性拓扑的原因。',
+    extra: '<b>反极性带来的连带代价</b>：输出为负压，反馈分压要按负压采样（或做反相电平搬移），使能、欠压保护、后级负载的绝对电压与上电时序都要重新核；环路同样存在右半平面零点，补偿思路与 Boost 一致。',
+    pulse: {b:'输出电容承担脉冲电流', p:'Buck-Boost 也只在关断段向输出供电，Cout 承担约 Iout·√(D/(1−D)) 的脉冲有效值电流；加上输出为负压，选型时还要确认电容两端实际承受的是 |Vout| 而非 Vin，并把负极接地的接法一起核。'}
+  }
+};
+
+function dcdcGuide(topo, v, r) {
+  const g = DCDC_GUIDE[topo] || DCDC_GUIDE.buck;
+  const fv = (x, d, u) => finite(x) ? num(x, d) + ' ' + u : '—';
+  const tips = [GD_TIPS[0], g.pulse, GD_TIPS[1], GD_TIPS[2], GD_TIPS[3], GD_TIPS[4]];
+  return `
+    <div class="x" onclick="document.getElementById('modal').classList.remove('on')">×</div>
+    <h3>${g.title}</h3>
+    <p class="gd-lead">${g.lead}</p>
+
+    <h4>一、两个工作阶段</h4>
+    ${g.stages.map((st, i) => `<div class="gd-step"><div class="no">${i + 1}</div><div><b>${st[0]}</b><p>${st[1]}</p></div></div>`).join('')}
+    <p class="gd-lead">${g.crux}</p>
+
+    <h4>二、核心公式</h4>
+    ${g.f.map(x => `<div class="gd-f">${x}</div>`).join('')}
+    <p class="gd-lead">${g.fnote}</p>
+    ${g.extra ? `<div style="margin:10px 0 4px;padding:10px 12px;border-left:3px solid #e8a33d;background:#0e1c26;border-radius:0 6px 6px 0;font-size:12.5px;line-height:1.85;color:#c8d6e0">${g.extra}</div>` : ''}
+
+    <h4>三、器件参数速查</h4>
+    <p class="gd-legend"><span class="gd-flag">★</span>安全红线：不满足会击穿、饱和、超温、过流，直接失效<br><span class="gd-flag lv2">◆</span>性能关键：决定效率、纹波与寿命，需要权衡取舍</p>
+    <div class="gd-scroll">${GD_TABLE}</div>
+
+    <h4>四、最容易踩的坑</h4>
+    ${tips.map(t => `<p class="gd-tip"><b>${t.b}</b>：${t.p}</p>`).join('')}
+
+    <h4>当前设计工况</h4>
+    <div class="gd-now">
+      <span>D = <b>${fv(r.D * 100, 1, '%')}</b></span>
+      <span>IL·avg = <b>${fv(r.ILavg, 2, 'A')}</b></span>
+      <span>ΔiL = <b>${fv(r.dILact, 2, 'A')}</b></span>
+      <span>I·peak = <b>${finite(r.ILavg) && finite(r.dILact) ? num(r.ILavg + r.dILact / 2, 2) + ' A' : '—'}</b></span>
+      <span>Isat 需求 ≥ <b>${fv(r.Isatact, 2, 'A')}</b></span>
+      <span>VDS 应力 = <b>${fv(r.VDS, 1, 'V')}</b></span>
+      <span>纹波 ≈ <b>${fv(r.VrpSw, 2, 'mV')}</b></span>
+      <span>工作模式 = <b>${r.mode || '—'}</b></span>
+    </div>
+    <p class="gd-lead" style="color:#93a6b3;font-size:11.5px;margin-top:10px">以上为上方参数表的实时结果，改动输入后重新点开即可看到更新值。原理说明仅作定性解释，定量以数据手册与实测为准。</p>`;
+}
+
+/* ===== DCDC 三拓扑共用的「常见问题 FAQ」：条目同一份，个别按拓扑改写 ===== */
+function dcdcFAQ(topo) {
+  const name = topo === 'buck' ? 'Buck 降压' : topo === 'boost' ? 'Boost 升压' : 'Buck-Boost 升降压';
+  const rhpz = topo === 'buck'
+    ? {q:'Buck 为什么比较好补偿？右半平面零点是什么？', a:`<ul>
+        <li><b>右半平面零点（RHPZ）</b>：负载突然增大时，电感电流先跟不上，输出先往下掉、之后才回升；相位是滞后的，和普通零点相反，不能用来补相位。</li>
+        <li><b>Buck 没有 RHPZ</b>：能量经电感直通输出，占空比一加大电流立刻变大，所以相位裕量好做、补偿简单。</li>
+        <li><b>对比</b>：Boost 与反极性 Buck-Boost 都带 RHPZ，带宽被死死限制，这才是升压类电路难补偿、动态差的根源。</li>
+      </ul>`}
+    : {q:`${name} 为什么难补偿？右半平面零点是什么？`, a:`<ul>
+        <li><b>右半平面零点（RHPZ）</b>：负载突然增大时，电感电流先跟不上，输出先往下掉、之后才回升；相位是滞后的，和普通零点相反，不能用来补相位。</li>
+        <li><b>难点</b>：RHPZ 的位置随占空比与负载移动，带宽一拉高就容易振荡，所以环路带宽被限制住。</li>
+        <li><b>对策</b>：带宽压到 RHPZ 频率的 1/3 ~ 1/5；靠加大输出电容抑制瞬态，不要盲目拉带宽。</li>
+      </ul>`};
+  const boot = topo === 'buck'
+    ? {q:'自举电容有什么用？', a:`<ul>
+        <li>同步 Buck 的上管是 NMOS，源极浮在开关节点上；要让它完全导通，栅压必须高于 Vin，自举电容提供的正是「高出的那一截」。</li>
+        <li>下管导通时自举电容被充到约 VCC；上管一开，它顶在 SW 之上给栅极供电。</li>
+        <li>容量太小或漏电大 → 上管驱动不足、发热甚至直通；自举串阻过大 → 高占空比时栅压掉下来。</li>
+      </ul>`}
+    : {q:'为什么这类拓扑没有自举电容？', a:`<ul>
+        <li>${name} 的开关管在低边、源极接地，栅极驱动直接以地为参考，不需要自举电容；高边的那一位是二极管 D1。</li>
+        <li>所以比同步 Buck 少一个失效点（自举不足、高占空比栅压跌落这类问题不存在），代价是 D1 的导通损耗。</li>
+        <li>要留意的是栅极驱动回路面积：Q1 的栅极环路越小，误开通与 SW 尖峰越少。</li>
+      </ul>`};
+
+  const items = [
+    {q:'计算出来的电感很大，规格书推荐的却很小，为什么？', a:`<ul>
+      <li>小电流场合硬算，感量天生就大；这种场景更该考虑 LDO / 线性稳压，开关电源的收益本来就不高。</li>
+      <li>有些 IC 靠电感电流的峰值判断占空比，电感太大 → ΔiL 太小 → 采样信噪比不够，环路反而调不动。</li>
+      <li>电感大 → di/dt 小 → 瞬态跟不上，负载一跳就掉压。</li>
+      <li>规格书给的是它自家评估板工况下的值。按你的 Vin / Vout / Iout / fSW 反算才是你的值 —— 本工具「② 实际器件选型」就是做这件事的。</li>
+    </ul>`},
+    {q:'电感电流的最大值为什么比典型值还小？', a:`<ul>
+      <li>典型值是厂商测试统计出来的常见值，最大值（饱和点）是厂商保证不出问题的下限。</li>
+      <li>选型一律按保证值取：Isat 取 min、Irms 取 min，不要拿典型值当余量。</li>
+    </ul>`},
+    {q:'轻载效率差怎么办？PFM、PSM、强制 CCM 怎么选？', a:`<ul>
+      <li><b>PWM</b>：频率不变、调脉宽；<b>PFM</b>：脉宽不变、调频率；<b>PSM</b>：频率与脉宽都不变，脉冲时有时无。</li>
+      <li><b>强制 CCM</b>（同步整流）：一直保持连续导通，轻载效率差，但纹波、噪声稳定。</li>
+      <li>电池供电、看重轻载效率 → 开 PFM / PSM；代价是轻载纹波变大、容易啸叫。</li>
+      <li>对噪声纹波敏感（射频、模拟电源）→ 强制 CCM，牺牲轻载效率。</li>
+    </ul>`},
+    rhpz,
+    {q:'空载电压正常，一加负载就掉压？', a:`<ul>
+      <li>常见原因排序：输入源阻抗高 / 输入电容不足 → 功率回路走线电阻大 → 环路带宽不足 → 输出电容 ESR 太大 → 限流提前触发。</li>
+      <li>区分：掉压平滑、恢复慢 → 环路弱；硬往下掉、带不动 → 功率通路或输入能力不够。</li>
+    </ul>`},
+    {q:'负载一跳，电压掉很多 / 过冲很大，怎么改善？', a:`<ul>
+      <li><b>本质</b>：瞬态要快速补充电荷，靠电感电流的上升速度加输出电容共同承担。</li>
+      <li><b>原因</b>：电感太大 di/dt 不够、输出电容容量不足或 ESR 偏高、环路带宽低、补偿裕量差。</li>
+      <li><b>对策</b>：在稳定范围内适当减小电感；换低 ESR 陶瓷电容；优化补偿抬高带宽（保住裕量）；大跳变场合加一点聚合物 / 电解电容兜底电荷。</li>
+    </ul>`},
+    {q:'电容够了为什么还是纹波很大？', a:`<ol style="margin:2px 0 0;padding-left:18px">
+      <li>测量环境的问题：探头地线太长、没开 20 MHz 带宽限制，测到的是噪声不是纹波。</li>
+      <li>没考虑 MLCC 的直流偏置，实际有效容量根本不够用。</li>
+      <li>layout 有问题，功率环路把干扰耦合进了输出或反馈。</li>
+    </ol>`},
+    {q:'电源吱吱叫、啸叫，是电感还是电容？', a:`<ul>
+      <li><b>电感啸叫</b>：DCM / PSM 低频脉动，磁致伸缩；也可能是电感本身损坏，或出现打嗝式启动。</li>
+      <li><b>MLCC 啸叫</b>：压电效应，陶瓷电容在交流电场下机械振动。</li>
+      <li><b>判据</b>：如果电路一切正常、固定频率，且频率已经超出人耳可听范围（> 20 kHz）还在叫，基本就是电容在叫 —— 电感不会在听不见的频率上叫。</li>
+    </ul>`},
+    {q:'纹波和噪声的区别？', a:`<ul>
+      <li><b>纹波</b>：与开关频率同步、周期性，由电感电流的交流分量产生，属于电源内部的低频周期波动。</li>
+      <li><b>噪声</b>：高频尖峰、非周期，来自开关节点的快速 dv/dt 与回路寄生电感耦合。</li>
+    </ul>`},
+    boot,
+    {q:'FB 反馈线怎么走？靠近 SW 会怎么样？', a:`<ul>
+      <li>SW 是高压、高速跳变节点，dv/dt 极强；FB 靠近它会耦合开关噪声，造成输出抖动、伪振荡、电压不准。</li>
+      <li><b>布线</b>：FB 走线细、短，远离 SW 与功率走线；分压电阻靠近芯片 FB 引脚；不要走在功率层旁边。</li>
+      <li><b>地</b>：FB 的地优先接信号地，不要和功率大电流共一段走线。</li>
+    </ul>`},
+    {q:'开关频率越高越好吗？', a:`<ul>
+      <li><b>好处</b>：同样纹波要求下电感电容可以更小、体积小；环路极点更高，瞬态潜力更好。</li>
+      <li><b>坏处</b>：开关损耗与驱动损耗上升，芯片和 MOS 更热；SW 尖峰、EMI 变大；最小导通时间限制变强，低压输入容易调不住。</li>
+      <li><b>结论</b>：频率是取舍，不是越高越好，按体积要求、效率目标、EMI 难度折中。</li>
+    </ul>`},
+    {q:'纹波电流取 20%、30% 还是 50%？', a:`<ul>
+      <li>没有强制标准，是权衡值（本工具里就是「纹波率 γ」这个输入）。</li>
+      <li>取小：ΔiL 小、纹波好，但电感大、体积大、瞬态慢。</li>
+      <li>取大：电感小、便宜，但峰值电流高、损耗大、更容易进 DCM。</li>
+      <li>工程上常用 30% ~ 40%。</li>
+    </ul>`},
+    {q:'反馈分压电阻选大还是小？', a:`<ul>
+      <li><b>偏大（几百 kΩ）</b>：分压支路省电，适合电池轻载；但 FB 高阻，引脚漏电、PCB 漏电、噪声耦合都被放大，电压容易飘。</li>
+      <li><b>偏小（几 kΩ ~ 几十 kΩ）</b>：节点阻抗低、抗噪好、误差小；但静态电流变大，过小还会额外加负载、拉偏输出。</li>
+      <li><b>常规</b>：总阻值优先取 10 k ~ 100 k，再看手册推荐值。</li>
+    </ul>`},
+    {q:'SW 节点尖峰很大，要不要加 snubber RC？', a:`<ul>
+      <li><b>来源</b>：开关回路寄生电感 + MOS 结电容、体二极管反向恢复 + 高速 dv/dt。</li>
+      <li><b>不是尖峰大就一定要加</b>：RC 会持续发热、降效率。先治本：缩小热环、调栅极电阻放缓开关速度、换恢复更好的管子。</li>
+      <li><b>适合加</b>：尖峰已经威胁器件耐压、或 EMI 过不了，且布局与驱动已经优化到极限。</li>
+    </ul>`},
+    {q:'EN 引脚怎么设计？上拉 / 下拉、阈值与迟滞？', a:`<ul>
+      <li><b>不要悬空</b>：EN 是高阻输入，悬空容易受噪声影响随机启停。</li>
+      <li><b>固定开启</b>按手册上拉到合适电压（注意耐压）；<b>固定关闭</b>则下拉。</li>
+      <li><b>做 UVLO</b>：电阻分压接到 Vin，把开启阈值设在合适的输入电压；需要更大迟滞可加迟滞电阻。</li>
+      <li><b>阈值与迟滞</b>：严格按 datasheet 的上升 / 下降阈值，外部迟滞可避免输入小幅波动反复开关；需要延时上电可加 RC。</li>
+    </ul>`},
+    {q:'电感饱和是什么现象？', a:`<ul>
+      <li><b>饱和</b>：电流太大，磁芯磁通饱和、磁导率下降，电感量明显跌落。</li>
+      <li><b>波形特征</b>：电感电流上升段不再是直线，斜率突然变陡，随后出现尖峰。</li>
+      <li><b>现象</b>：电感异常发烫、输出不稳、容易振荡、限流误触发；不一定立刻炸，但峰值电流失控，很容易连带 MOS、芯片一起烧。</li>
+    </ul>`}
+  ];
+
+  return `
+    <div class="x" onclick="document.getElementById('modal').classList.remove('on')">×</div>
+    <h3>${name} · 常见问题 FAQ</h3>
+    <p class="gd-lead">共 ${items.length} 条，点击标题展开。内容按工程实践整理，解释「为什么算出来和规格书不一样」「调不好时先查哪里」；要对照本设计的数值，看「原理说明」里的工况条。</p>
+    <div class="gd-faq">
+      ${items.map((it, i) => `<details><summary><span class="q">Q${i + 1}</span><span>${it.q}</span></summary><div class="a">${it.a}</div></details>`).join('')}
+    </div>
+    <p class="gd-lead" style="color:#93a6b3;font-size:11.5px;margin-top:12px">FAQ 为通用经验条目，不随上方参数变化；具体数值仍以器件手册与实测为准。</p>`;
+}
+
 /* ---------- BUCK ---------- */
 tool({
   id: 'buck', group: '电源拓扑', name: 'Buck 降压', kw: 'buck 降压 step-down dcdc 开关电源',
@@ -2024,6 +2393,8 @@ tool({
   sch: (v, r) => schBuck(v, r),
   wave: (v, r) => dcdcWave(v, r, 'buck'),
   waveTitle: '开关节点 / 电感电流 / 输出纹波（理论 vs 实际）',
+  guide: (v, r) => dcdcGuide('buck', v, r),
+  faq: () => dcdcFAQ('buck'),
   table: (v, r) => dcdcTable(v, r),
   resNote: '理论门槛与实际反算分区呈现，取值不合适即在下方提示',
   formula: () => `<div class="mini" style="line-height:1.9">
@@ -2071,6 +2442,8 @@ tool({
   sch: (v, r) => schBoost(v, r),
   wave: (v, r) => dcdcWave(v, r, 'boost'),
   waveTitle: '开关节点 / 电感电流 / 输出纹波（理论 vs 实际）',
+  guide: (v, r) => dcdcGuide('boost', v, r),
+  faq: () => dcdcFAQ('boost'),
   table: (v, r) => dcdcTable(v, r),
   resNote: '理论门槛与实际反算分区呈现，取值不合适即在下方提示',
   formula: () => `<div class="mini" style="line-height:1.9">
@@ -2117,6 +2490,8 @@ tool({
   sch: (v, r) => schBB(v, r),
   wave: (v, r) => dcdcWave(v, r, 'buckboost'),
   waveTitle: '开关节点 / 电感电流 / 输出纹波（理论 vs 实际）',
+  guide: (v, r) => dcdcGuide('buckboost', v, r),
+  faq: () => dcdcFAQ('buckboost'),
   table: (v, r) => dcdcTable(v, r),
   resNote: '理论门槛与实际反算分区呈现，取值不合适即在下方提示',
   formula: () => `<div class="mini" style="line-height:1.9">
@@ -4154,6 +4529,201 @@ tool({
     LVDS = HT·VT·f/(port·10⁶)；mini-LVDS = HT·VT·bit·f·3/(port·pair·2·10⁶)<br>
     eDP = HT·VT·bit·f·3·10/8/(port·lane·10⁹)；iSP = HT·VT·bit·f·3·9/8/(lane·10⁹)<br>
     UI = 1/f；1H = 1/(VT·f·gate)×10⁶
+  </div>`
+});
+
+/* ---------- EMC 谐波分量 ---------- */
+tool({
+  id: 'emc-harm', group: '系统与信号', name: 'EMC 谐波分量', kw: 'emc 谐波 傅里叶 方波 梯形 频谱 边沿 tr 辐射 传导',
+  sub: '方波 / 梯形脉冲的谐波幅值、包络三段衰减与零点位置预估',
+  icon: '<path d="M2 14V9M5 14V5M8 14V2M11 14V8M14 14V11"/>',
+  inputs: [
+    { group: '波形参数', k: 'A', label: '方波幅值 A', unit: 'V', def: 10, step: 0.1 },
+    { group: '波形参数', k: 'f', label: '方波频率 f', unit: 'MHz', def: 1, step: 0.1 },
+    { group: '波形参数', k: 'D', label: '方波占空比 D', unit: '', def: 0.5, step: 0.05, min: 0.01, max: 0.99 },
+    { group: '波形参数', k: 'tr', label: '边沿时间 tr (10%~90%)', unit: 'ns', def: 10, step: 1 },
+    { group: '波形参数', k: 'N', label: '谐波次数上限', unit: '次', def: 15, step: 1, min: 1, max: 100 },
+    { group: '派生', k: 'Tns', label: '周期 T', derived: (v) => num(1000 / v.f, 2) + ' ns' },
+    { group: '派生', k: 'trT', label: '边沿占比 tr/T', derived: (v) => num(v.tr * v.f / 10, 2) + ' %' }
+  ],
+  calc: v => {
+    const R = {};
+    const N = Math.max(1, Math.min(100, Math.round(v.N || 15)));
+    R.N = N;
+    R.Tns = 1000 / v.f;
+    R.trT = v.tr * v.f / 1000;
+    R.H = []; R.F = [];
+    for (let n = 1; n <= N; n++) {
+      const x = n * Math.PI * v.D, y = n * Math.PI * R.trT;
+      const s1 = Math.abs(x) < 1e-9 ? 1 : Math.sin(x) / x;
+      const s2 = Math.abs(y) < 1e-9 ? 1 : Math.sin(y) / y;
+      let ampv = 2 * v.A * v.D * Math.abs(s1) * Math.abs(s2);
+      if (ampv < v.A * 1e-9) ampv = 0;              // 零点处的浮点残差归零
+      R.H.push(ampv);
+      R.F.push(n * v.f);
+    }
+    R.A1 = R.H[0];
+    R.AN = R.H[N - 1];
+    R.dbN = R.A1 > 0 && R.AN > 0 ? 20 * Math.log10(R.AN / R.A1) : NaN;
+    R.Aflat = 2 * v.A * v.D;                            // 平坦段幅值
+    R.fD = v.D > 0 ? v.f / v.D : NaN;                   // 占空比零点（包络谷）
+    R.fA = v.D > 0 ? v.f / (Math.PI * v.D) : NaN;       // 转折 1/(π·D·T)
+    R.fE = v.tr > 0 ? 1000 / (Math.PI * v.tr) : NaN;    // 转折 1/(π·tr)
+    R.fZ = v.tr > 0 ? 1000 / v.tr : NaN;                // 边沿零点 1/tr
+    R.zeroN = []; R.zeroF = [];
+    for (let n = 1; n <= N; n++) {
+      if (Math.abs(n * v.D - Math.round(n * v.D)) < 1e-9) { R.zeroN.push(n); R.zeroF.push(n * v.f); }
+    }
+    return R;
+  },
+  kpis: (v, r) => [
+    { k: '基波 A1', v: r.A1, unit: 'V', hint: `2A·D = ${num(r.Aflat, 3)} V（平坦段）` },
+    { k: '占空比零点', v: r.fD, unit: 'MHz', hint: `第 ${String(+(1 / v.D).toFixed(2))} 次谐波处` },
+    { k: '包络转折', raw: `${num(r.fA, 2)} / ${num(r.fE, 2)}`, unit: 'MHz', hint: '1/(π·D·T) → 1/(π·tr)' },
+    { k: `${r.N} 次谐波`, v: r.AN, unit: 'V', hint: `${num(r.dbN, 1)} dBc` }
+  ],
+  outputs: (v, r) => [{
+    section: '谐波包络', items: [
+      { label: '基波分量 A1', text: () => num(r.A1, 3), unit: 'V', key: true },
+      { label: '3 次 / 5 次谐波', text: () => (r.N >= 5 ? `${num(r.H[2], 3)} / ${num(r.H[4], 3)}` : num(r.H[2], 3)), unit: 'V' },
+      { label: `${r.N} 次谐波 A${r.N}`, text: () => num(r.AN, 3), unit: 'V' },
+      { label: '相对基波', text: () => num(r.dbN, 1), unit: 'dB' }
+    ]
+  }, {
+    section: '零点与转折', items: [
+      { label: '转折 1/(π·D·T)', text: () => num(r.fA, 3) + ' MHz', unit: '' },
+      { label: '转折 1/(π·tr)', text: () => num(r.fE, 3) + ' MHz', unit: '' },
+      { label: '占空比零点 f/D', text: () => `${num(r.fD, 3)} MHz（n = ${String(+(1 / v.D).toFixed(2))}）`, unit: '' },
+      { label: '边沿零点 1/tr', text: () => num(r.fZ, 2) + ' MHz', unit: '' },
+      { label: '周期 T', text: () => num(r.Tns, 2) + ' ns', unit: '' },
+      { label: '零谐波次数 n', text: () => (r.zeroN.length ? r.zeroN.join(' / ') : `无（n·D 无整数，1/D = ${String(+(1 / v.D).toFixed(2))}）`), unit: '' }
+    ]
+  }],
+  notes: (v, r) => {
+    const n = [];
+    n.push({ l: 'info', t: `包络三段：${num(r.fA, 2)} MHz 以下不衰减（幅值 2A·D），到 ${num(r.fE, 2)} MHz 之间按 −20 dB/dec，之后转 −40 dB/dec。` });
+    n.push({ l: 'info', t: '压高频辐射最直接的手段是缩短 tr：tr 减半，第二转折翻倍，转折点以上谐波再低约 6 dB。代价是 dv/dt 增大、开关损耗与振铃抬升。' });
+    if (r.zeroN.length) n.push({ l: 'info', t: `D = ${num(v.D, 2)} 时第 ${r.zeroN.join(' / ')} 次谐波为零（n·D 为整数），零点附近谐波明显偏低，不要拿它们做余量判断。` });
+    else n.push({ l: 'info', t: `D = ${num(v.D, 2)} 时 ${r.N} 次内没有整数零点（n·D 无整数），各次谐波都存在。` });
+    if (r.trT > 0.05) n.push({ l: 'warn', t: `tr/T = ${num(r.trT * 100, 1)}%，边沿已不可忽略，波形接近三角波，谐波幅值低于理想方波假设下的值。` });
+    n.push({ l: 'info', t: `谐波次数上限可选 1~100，默认 15 次与原表一致；次数越大，高频段谱线越密。` });
+    n.push({ l: 'info', t: '本表是理想梯形脉冲的稳态傅里叶幅值，不含开关振铃与寄生谐振。实测常在几十 MHz 出现寄生 L/C 引起的尖峰，要用减小回路面积、snubber 等手段处理。' });
+    n.push({ l: 'info', t: '差模辐射看脉冲电流回路，共模辐射看 dv/dt 对地电容；同样幅值的谐波，共模往往更容易超标，评估整机 EMC 还要叠加电缆天线效应。' });
+    return n;
+  },
+  sch: (v, r) => {
+    const Tpx = 340, wr = 16, yH = 130, yL = 250;
+    const xe1 = 110 + wr, xh1 = xe1 + v.D * Tpx, xf1 = xh1 + wr, xl1 = xf1 + (1 - v.D) * Tpx;
+    const xe2 = xl1 + wr, xh2 = xe2 + v.D * Tpx, xf2 = xh2 + wr, xl2 = xf2 + (1 - v.D) * Tpx;
+    const DT = v.D * 1000 / v.f, LT = (1 - v.D) * 1000 / v.f;
+    return `<svg class="gsch" viewBox="0 0 920 350" preserveAspectRatio="xMidYMid meet">
+    ${G.inp(110, 34, 120, 'A', v.A, 'A', 'V')}
+    ${G.inp(270, 34, 130, 'f', v.f, 'f', 'MHz')}
+    ${G.inp(430, 34, 120, 'D', v.D, 'D', '')}
+    ${G.inp(590, 34, 130, 'tr', v.tr, 'tr', 'ns')}
+    ${G.calc(792, 34, 216, `基波 ${num(r.A1, 3)} V / T ${num(r.Tns, 1)} ns`, 'th')}
+    <path class="wire" style="stroke-dasharray:5 5;opacity:.40" d="M56,250 L876,250"/>
+    <path class="wire" style="stroke-dasharray:5 5;opacity:.30" d="M56,130 L876,130"/>
+    ${G.wire([[90, yL], [110, yL], [xe1, yH], [xh1, yH], [xf1, yL], [xl1, yL], [xe2, yH], [xh2, yH], [xf2, yL], [xl2, yL], [872, yL]])}
+    <path class="wire" style="stroke:#e0a23c;stroke-width:2.6" d="M110,${yL} L${xe1},${yH}"/>
+    <path class="wire" style="stroke:#e0a23c;stroke-width:2.6" d="M${xh1},${yH} L${xf1},${yL}"/>
+    <path class="wire" style="stroke:#e0a23c;stroke-width:2.6" d="M${xl1},${yL} L${xe2},${yH}"/>
+    <path class="wire" style="stroke:#e0a23c;stroke-width:2.6" d="M${xh2},${yH} L${xf2},${yL}"/>
+    ${G.wire([[62, 130], [62, 250]])}
+    ${G.wire([[56, 130], [68, 130]])}
+    ${G.wire([[56, 250], [68, 250]])}
+    ${G.txt(62, 120, `A = ${v.A} V`, 'tag')}
+    ${G.txt(62, 268, '0 V', 'lbl')}
+    ${G.wire([[xe1, 112], [xh1, 112]])}
+    ${G.wire([[xe1, 106], [xe1, 118]])}
+    ${G.wire([[xh1, 106], [xh1, 118]])}
+    ${G.txt((xe1 + xh1) / 2, 104, `D·T = ${num(DT, 1)} ns`, 'lbl-b')}
+    ${G.wire([[xf1, 268], [xl1, 268]])}
+    ${G.wire([[xf1, 262], [xf1, 274]])}
+    ${G.wire([[xl1, 262], [xl1, 274]])}
+    ${G.txt((xf1 + xl1) / 2, 286, `(1−D)·T = ${num(LT, 1)} ns`, 'lbl')}
+    ${G.wire([[110, 316], [xl1, 316]])}
+    ${G.wire([[110, 310], [110, 322]])}
+    ${G.wire([[xl1, 310], [xl1, 322]])}
+    ${G.txt((110 + xl1) / 2, 336, `T = ${num(r.Tns, 1)} ns　（f = ${v.f} MHz）`, 'lbl')}
+    ${G.txt(96, 200, 'tr', 'tag')}
+  </svg>`;
+  },
+  schNote: '梯形脉冲时序，边沿在示意中放大',
+  waveTitle: '谐波幅值谱',
+  wave: (v, r) => {
+    if (!(v.f > 0) || !(v.D > 0)) return null;
+    const xmax = r.N * v.f;
+    const amp = x => {
+      const n = x / v.f;
+      const a = Math.PI * n * v.D, b = Math.PI * n * r.trT;
+      const s1 = Math.abs(a) < 1e-9 ? 1 : Math.sin(a) / a;
+      const s2 = Math.abs(b) < 1e-9 ? 1 : Math.sin(b) / b;
+      return 2 * v.A * v.D * Math.abs(s1) * Math.abs(s2);
+    };
+    const env = [];
+    for (let i = 0; i <= 240; i++) {
+      const x = xmax * i / 240;
+      env.push([x, x === 0 ? r.Aflat : amp(x)]);
+    }
+    /* 三段渐近包络：平坦 → −20 dB/dec → −40 dB/dec */
+    const asymA = x => {
+      if (x <= r.fA) return r.Aflat;
+      const a2 = r.Aflat * r.fA / Math.max(x, 1e-9);
+      if (!(r.fE > r.fA) || x <= r.fE) return a2;
+      return a2 * r.fE / x;
+    };
+    const asym = [];
+    for (let i = 0; i <= 160; i++) { const x = xmax * i / 160; asym.push([x, asymA(x)]); }
+    const stems = r.H.map((h, i) => ({ pts: [[r.F[i], 0], [r.F[i], h]], color: WCOL[1], width: 1.6 }));
+    /* 竖线：两条转折 + 两个零点（超范围不画） */
+    const vl = [];
+    if (r.fA < xmax * 0.99) vl.push({ x: r.fA, color: '#7fb0c8', label: `转折 ${num(r.fA, 2)}`, labDy: 9 });
+    if (r.fE < xmax * 0.99) vl.push({ x: r.fE, color: WCOL[2], label: `转折 ${num(r.fE, 2)}`, labDy: 9, tier: 1 });
+    if (r.fD < xmax * 0.99) vl.push({ x: r.fD, color: C_REF, label: `零点 ${num(r.fD, 2)}`, labDy: 9, tier: 0 });
+    if (r.fZ < xmax * 0.99) vl.push({ x: r.fZ, color: C_REF, label: `零点 ${num(r.fZ, 2)}`, labDy: 9, tier: 1 });
+    /* 数据标注：谱线幅值 + 零点位置 */
+    const marks = [];
+    const showVal = r.N <= 20;
+    r.H.forEach((h, i) => {
+      if (showVal && h > r.Aflat * 0.005) marks.push({ x: r.F[i], y: h, t: num(h, h >= 1 ? 2 : 3), dy: (i % 2 ? -13 : -5), color: '#f2b56b' });
+    });
+    r.zeroF.forEach(f => { if (f < xmax * 0.995) marks.push({ x: f, y: 0, dot: 2.6, color: C_REF }); });
+    const lgList = [{ t: '谐波包络', color: WCOL[0] }, { t: '渐近包络', color: '#2f8f88', dash: true }, { t: '1~' + r.N + ' 次谐波', color: WCOL[1] }];
+    if (r.fA < xmax * 0.99) lgList.push({ t: '转折 1/(π·DT)', color: '#7fb0c8', dash: true });
+    if (r.fE < xmax * 0.99) lgList.push({ t: '转折 1/(π·tr)', color: WCOL[2], dash: true });
+    if (r.fD < xmax * 0.99 || r.fZ < xmax * 0.99) lgList.push({ t: '零点', color: C_REF, dash: true });
+    return {
+      x: { min: 0, max: xmax, unit: 'MHz' },
+      height: 240,
+      note: r.zeroN.length
+        ? `谱线数值单位 V；零点在 ${r.zeroF.map(f => num(f, 1)).join(' / ')} MHz`
+        : `谱线数值单位 V；D = ${num(v.D, 2)} 无整数零点`,
+          legend: lgList,
+      panels: [{
+        title: '谐波幅值 (V)', ymin: 0, ymax: Math.max(r.Aflat, ...r.H) * 1.06, pad: 0, noKeys: true,
+        series: [{ pts: env, color: WCOL[0], width: 1.8 }, { pts: asym, color: '#2f8f88', width: 1.2, dash: true }, ...stems],
+        vlines: vl, marks
+      }]
+    };
+  },
+  table: (v, r) => ({
+    title: `1~${r.N} 次谐波明细`,
+    note: '按 EMC 页公式逐项计算（ROUND 12 位），显示保留 3 位小数；dB 列为本工具补充，20·log10(An/A1)',
+    head: ['谐波次数 n', '谐波频率 (MHz)', '谐波分量 (V)', '相对基波 (dB)'],
+    rows: r.H.map((h, i) => [
+      String(i + 1),
+      num(r.F[i], 3),
+      num(h, 3),
+      h > r.A1 * 1e-6 && r.A1 > 0 ? num(20 * Math.log10(h / r.A1), 1) : '—'
+    ]),
+    hit: (row, i) => i === 2 && parseFloat(row[2]) >= 0.1 * r.A1
+  }),
+  formula: () => `<div class="mini" style="line-height:1.9">
+    An = 2·A·D·|sin(nπD)/(nπD)|·|sin(nπ·tr/T)/(nπ·tr/T)|<br>
+    fn = n·f，tr/T = tr(ns)·f(MHz)/1000<br>
+    包络三段：平坦 2A·D → 1/(π·D·T) 处转 −20 dB/dec → 1/(π·tr) 处转 −40 dB/dec<br>
+    零点：n·D 为整数（占空比项）、f = k/tr（边沿项）
   </div>`
 });
 
